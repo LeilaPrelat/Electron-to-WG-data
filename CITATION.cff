@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Unity-order coupling between free electrons and multiphoton waveguided Fock states"
+type: article
+authors:
+  - family-names: Prelat
+    given-names: L.
+  - family-names: Abdullah
+    given-names: S.
+  - family-names: Velasco
+    given-names: C.
+  - family-names: García de Abajo
+    given-names: F. J.
+license: MIT

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.out
+figures/output/
+# raw / intermediate simulation outputs (multi-GB, not versioned)
+simulations/**/datfiles_*/
+simulations/**/bemfiles_*/
+simulations/**/logfiles_*/
+simulations/**/EELS_integrated*/
+simulations/**/potential_data/
