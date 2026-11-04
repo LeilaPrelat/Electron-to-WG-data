@@ -4,7 +4,7 @@ Code and data behind the figures of
 
 > L. Prelat, S. Abdullah, C. Velasco, F. J. García de Abajo,
 > *Unity-order coupling between free electrons and multiphoton waveguided Fock states*
-> (ICFO). Equation labels quoted in the code (e.g. `eels_oblique`) refer to the manuscript.
+> (ICFO).
 
 The paper shows theoretically that electrostatic steering of a grazing electron beam gives it a tunable
 turning point near a biased Si waveguide. This raises the number of photons emitted into guided modes to
