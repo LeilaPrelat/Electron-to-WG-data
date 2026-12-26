@@ -1,0 +1,12 @@
+# Mode 1; 100 keV; fixed bias; probability per incident electron.
+# Mean angle optimized for mean yield under P_coll <= 0.01, as in Fig. 3(f).
+# Col 1: V1-V0 [V]; col 2: sigma_theta [mrad]; col 3: theta_c [mrad].
+# Col 4: theta_bar [mrad]; col 5: Nbar_1 [photons/incident electron].
+# Col 6: P_coll [dimensionless]; col 7: angularly mixed P(n>=3) [dimensionless].
+# Col 8: Poisson P(n>=3) at Nbar_1 [dimensionless, comparison only].
+# Col 9: Nbar_1 interpolated from Fig3f.txt [photons/incident electron].
+# V[V]	sigma[mrad]	theta_c[mrad]	theta_bar[mrad]	Nbar_1	P_coll	P_mix_ge3	P_Poisson_at_mean_ge3	Nbar_Fig3f
+1.0000000000e-01	2.0000000000e-02	9.4452173740e-01	8.9799477992e-01	3.9841979745e+00	1.0000000000e-02	7.3350009299e-01	7.5957214193e-01	3.9848674482e+00
+2.0000000000e-01	2.0000000000e-02	1.3783521480e+00	1.3318251905e+00	3.6113586810e+00	1.0000000000e-02	6.8575631868e-01	6.9925922293e-01	3.6117732245e+00
+3.0000000000e-01	2.0000000000e-02	1.7107836360e+00	1.6642566785e+00	3.2978812532e+00	1.0000000000e-02	6.3219214428e-01	6.4014785064e-01	3.2981978261e+00
+4.0000000000e-01	2.0000000000e-02	1.9908859110e+00	1.9443589535e+00	3.0556221123e+00	1.0000000000e-02	5.8442971423e-01	5.8915538879e-01	3.0558692599e+00

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Electron coupling to waveguided modes: code and data for the paper"
+type: software
+authors:
+  - family-names: Prelat
+    given-names: L.
+  - family-names: Abdullah
+    given-names: S.
+  - family-names: Velasco
+    given-names: C.
+  - family-names: García de Abajo
+    given-names: F. J.
+license: MIT
+preferred-citation:
+  type: article
+  title: "Order-unity free-electron coupling to guided optical modes in the multiphoton regime"
+  authors:
+    - family-names: Prelat
+      given-names: L.
+    - family-names: Abdullah
+      given-names: S.
+    - family-names: Velasco
+      given-names: C.
+    - family-names: García de Abajo
+      given-names: F. J.
+  journal: "Physical Review B"
+  year: 2026
+  doi: 10.1103/hs7j-cnf9

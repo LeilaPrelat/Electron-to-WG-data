@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.out
+# subfolders of the plots folder (recomputed tables, temporary versions)
+figures/output/*/
+# local files that are not part of the repository
+/*.pdf
+/*.txt
+!/requirements.txt
+/docs/*.md
+# raw / intermediate simulation outputs (multi-GB, not versioned)
+simulations/**/datfiles_*/
+simulations/**/bemfiles_*/
+simulations/**/logfiles_*/
+simulations/**/EELS_integrated*/
+simulations/**/potential_data/
