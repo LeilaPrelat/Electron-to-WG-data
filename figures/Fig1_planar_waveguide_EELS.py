@@ -12,8 +12,7 @@ Panels (Fig. 1a is a schematic of the geometry and is not produced here):
        k_par <= 20 1/um, where the waveguide modes are resolved (data/Fig1d.txt.gz).
   (e)  EELS probability per unit path length integrated over k_par,
        Gamma(b, omega), versus energy loss for b = 0, 1, 10, 50 nm
-       (data/Fig1e.txt). Written as two figures: y axis on the left and on
-       the right (the latter is the one used next to panel (d)).
+       (data/Fig1e.txt). The y axis is on the right, as in the paper.
   Green lines in (b-d): light line k_par = omega/c (solid) and electron line
   k_par = omega/v (dashed). Modes are excited below the electron line.
 
@@ -183,21 +182,19 @@ def plot_map(name, datadir):
 def plot_spectra(datadir):
     tab = np.loadtxt(datadir / 'Fig1e.txt')
     colors = plt.cm.hot(np.linspace(0, 1, 6))[:len(B_LIST_NM)]
-    for right in (False, True):
-        fig, ax = plt.subplots(figsize=FIGSIZE_E)
-        ax.set_xlabel(r'Electron energy loss $\hbar\omega$ (eV)', fontsize=FS, labelpad=LPX)
-        ax.set_ylabel(r'$\Gamma(b,\omega)$ (eV$^{-1}$ $\mu$m$^{-1}$)', fontsize=FS, labelpad=LPY)
-        for k, b in enumerate(B_LIST_NM):
-            ax.plot(tab[:, 0], tab[:, k + 1], '-', lw=1.5, color=colors[k], label=rf'$b = {b} \ \mathrm{{nm}}$')
-        ax.tick_params(labelsize=FS, length=2, width=1, direction="in", which='both', pad=PAD)
-        if right:
-            ax.yaxis.set_ticks_position('both')
-            ax.yaxis.tick_right()
-            ax.yaxis.set_label_position("right")
-            ax.tick_params(axis='y', which='both', direction='in', right=True, left=True)
-        ax.set_xticks(np.arange(0, 12, 2))
-        ax.legend(loc='best', markerscale=2, fontsize=FS, frameon=False, handletextpad=0.2, handlelength=1)
-        save(fig, 'Fig1e_right' if right else 'Fig1e')
+    fig, ax = plt.subplots(figsize=FIGSIZE_E)
+    ax.set_xlabel(r'Electron energy loss $\hbar\omega$ (eV)', fontsize=FS, labelpad=LPX)
+    ax.set_ylabel(r'$\Gamma(b,\omega)$ (eV$^{-1}$ $\mu$m$^{-1}$)', fontsize=FS, labelpad=LPY)
+    for k, b in enumerate(B_LIST_NM):
+        ax.plot(tab[:, 0], tab[:, k + 1], '-', lw=1.5, color=colors[k], label=rf'$b = {b} \ \mathrm{{nm}}$')
+    ax.tick_params(labelsize=FS, length=2, width=1, direction="in", which='both', pad=PAD)
+    ax.yaxis.set_ticks_position('both')
+    ax.yaxis.tick_right()
+    ax.yaxis.set_label_position("right")
+    ax.tick_params(axis='y', which='both', direction='in', right=True, left=True)
+    ax.set_xticks(np.arange(0, 12, 2))
+    ax.legend(loc='best', markerscale=2, fontsize=FS, frameon=False, handletextpad=0.2, handlelength=1)
+    save(fig, 'Fig1e')
 
 
 def save(fig, stem):

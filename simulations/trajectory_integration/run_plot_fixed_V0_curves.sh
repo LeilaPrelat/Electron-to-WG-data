@@ -6,13 +6,13 @@
 #   solid lines : with image force
 #   dots        : collision point (theta_c, b_th)
 #
-# By default the potential file that was used for Fig. 3c is REUSED, so both
-# figures are computed from exactly the same potential. Set regenerate_potential=1
-# to recompute it with e.out (same commands as run_potential_and_plot_fixed_b_curves.sh).
+# The potential is computed with e.out and normalized by its value V0 just above
+# the waveguide. run_diff_potential_and_plot_fixed_b_curves.sh (Fig. 3c) writes a file
+# with the SAME name but normalized by V1 - V0: do not reuse that one here.
 
 export LC_NUMERIC=C   # decimal points in printf/awk regardless of locale
 
-# --- Settings (keep identical to run_potential_and_plot_fixed_b_curves.sh) ---
+# --- Settings (same geometry as run_diff_potential_and_plot_fixed_b_curves.sh) ---
 w=500 ## nm
 wp_norm_w=0.5
 d_norm_w=0.2

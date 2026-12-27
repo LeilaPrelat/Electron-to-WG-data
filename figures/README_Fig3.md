@@ -38,7 +38,7 @@ Scripts are in `simulations/` .
    potential): `trajectory_integration/find_V0_theta_for_fixed_b.py` and `find_V0_theta_for_fixed_b_no_image_charge.py`
    (V0(theta) solutions for b = 50 nm, written to `potential_data/V0_theta_mrad_sols_*`, driven by
    `run_potential_and_find_bmin.sh` / `run_potential_and_find_bmin_no_image_charge.sh`);
-   curves at fixed b: `run_potential_and_plot_fixed_b_curves.sh` ->
+   curves at fixed b: `run_diff_potential_and_plot_fixed_b_curves.sh` ->
    `postprocessing/plot_Fig3c_diff_potential_theta_curves_for_fixed_b.py` (Fig3c_b*.txt).
    For fixed V0 (panel f): `run_plot_fixed_V0_curves.sh` -> `plot_b_theta_curves_for_fixed_V0.py`
    (b(theta) at V0 = 0.1-0.4 V, also theta_c, b_th).

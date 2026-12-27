@@ -35,10 +35,10 @@ def main():
     if len(sys.argv) != 8:
         print(
             "Usage:\n"
-            "  python3 plot_V0_theta_curves_for_fixed_b_no_image_charge.py "
+            "  python3 plot_Fig3c_diff_potential_theta_curves_for_fixed_b.py "
             "w wp_norm_w d_norm_w h_norm_w x0_norm_w Ee_electron_keV b_values_nm\n\n"
             "Example:\n"
-            "  python3 plot_V0_theta_curves_for_fixed_b_no_image_charge.py "
+            "  python3 plot_Fig3c_diff_potential_theta_curves_for_fixed_b.py "
             "500 0.5 0.2 0.6 0.0 100 '10,30,50,100'"
         )
         sys.exit(1)

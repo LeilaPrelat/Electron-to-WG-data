@@ -330,18 +330,13 @@ if plot_vs_energies:
         
     
     if fig3b_curves:
-        # Use the first curve's energy grid within the range shared by all curves.
-        energy_min = max(curve.index.min() for curve in fig3b_curves.values())
-        energy_max = min(curve.index.max() for curve in fig3b_curves.values())
-    
-        first_curve = next(iter(fig3b_curves.values())).sort_index()
-        energy_common = first_curve.index.to_numpy()
-        energy_common = energy_common[
-            (energy_common >= energy_min) & (energy_common <= energy_max)
-        ]
-    
-        if energy_common.size == 0:
-            raise ValueError("The EELS curves have no shared photon-energy range.")
+        # The curves were computed with different energy steps. Use the union of
+        # their energies, so that every computed point (and every peak) is kept:
+        # the table then gives exactly the plotted curves. NaN outside the range
+        # computed for each electron energy.
+        energy_common = np.unique(np.concatenate(
+            [np.round(curve.index.to_numpy(), 6) for curve in fig3b_curves.values()]
+        ))
     
         table_data = [energy_common]
         header_lines = [
@@ -353,22 +348,23 @@ if plot_vs_energies:
                 raise ValueError("Missing EELS data for %g keV." % energy)
     
             curve = fig3b_curves[energy].sort_index()
+            energy_curve = np.round(curve.index.to_numpy(), 6)
     
-            eels_interpolated = np.interp(
-                energy_common,
-                curve.index.to_numpy(),
-                curve.to_numpy(),
-            )
-            table_data.append(eels_interpolated)
+            table_data.append(np.interp(
+                energy_common, energy_curve, curve.to_numpy(),
+                left=np.nan, right=np.nan,
+            ))
     
             header_lines.append(
                 "Column %i: EELS per unit path length [eV^-1 um^-1] "
-                "for %g keV" % (column, energy)
+                "for %g keV (computed every %g eV)"
+                % (column, energy, np.round(np.median(np.diff(energy_curve)), 6))
             )
     
+        header_lines.append("W = %g nm, h = %g nm, b = %g nm" % (W, h, ze))
         header_lines.append(
-            "EELS curves linearly interpolated onto a common photon-energy grid; "
-            "no extrapolation."
+            "Union of the computed energies, linear interpolation between computed "
+            "points; NaN = outside the computed range."
         )
     
         fig3b_file = os.path.join(

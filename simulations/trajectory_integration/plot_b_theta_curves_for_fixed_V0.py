@@ -3,7 +3,7 @@
 """
 Plot b(theta) curves for several FIXED external voltages V0 and fixed electron energy.
 
-Companion of plot_V0_theta_curves_for_fixed_b.py (Fig. 3c). Fig. 3c fixes b and
+Companion of plot_Fig3c_diff_potential_theta_curves_for_fixed_b.py (Fig. 3c). Fig. 3c fixes b and
 gives V0(theta). Here V0 is fixed, and every incidence angle theta in the beam
 maps to its own turning point b(theta). The turning-point condition is the same:
 
@@ -142,7 +142,7 @@ def main():
         if V_norm_ref >= 0:
             print(f"Error: V_norm(z_ref) = {V_norm_ref:.6g} is not negative.")
             sys.exit(1)
-        # same expression as V0_with_image in plot_V0_theta_curves_for_fixed_b.py
+        # same expression as V0_with_image in plot_Fig3c_diff_potential_theta_curves_for_fixed_b.py
         V0_values = [-(C0 * beta**2 * np.sin(t * 1e-3) ** 2 + phi_image(b_ref_nm)) / V_norm_ref
                      for t in theta_bar_list]
         for t, V in zip(theta_bar_list, V0_values):
